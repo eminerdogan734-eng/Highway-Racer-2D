@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Highway Racer 2D</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="logo">HIGHWAY <span>RACER</span></div>
+        <div class="topbar-info">2D TAKİP OPERASYONU</div>
+    </header>
+
+    <main class="main-layout">
+
+        <section class="game-section">
+
+            <div class="game-heading">
+                <h1>SON TAKİP</h1>
+                <p>Hedef aracı yakala, lastiklerini patlat!</p>
+            </div>
+
+            <div class="game-container">
+
+                <!-- Oyun içi bilgiler -->
+                <div class="game-hud">
+
+                    <div class="hud-item">
+                        <span>SKOR</span>
+                        <strong id="score">0</strong>
+                    </div>
+
+                    <div class="hud-item boss-status">
+                        <span>HEDEF DURUMU</span>
+                        <strong id="bossStatus">KAÇIYOR</strong>
+                    </div>
+
+                    <div class="hud-item">
+                        <span>REKOR</span>
+                        <strong id="best">0</strong>
+                    </div>
+
+                </div>
+
+                <!-- Araç sağlığı -->
+                <div class="health-hud">
+                    <span>ARAÇ SAĞLIĞI</span>
+
+                    <div class="health-track">
+                        <div id="healthBar"></div>
+                    </div>
+
+                    <strong id="healthText">%100</strong>
+                </div>
+
+                <!-- Oyun alanı -->
+                <canvas id="gameCanvas" width="560" height="720"></canvas>
+
+                <!-- Başlangıç ekranı -->
+                <div id="startScreen" class="screen">
+                    <div class="screen-content">
+                        <h2>SON TAKİP</h2>
+
+                        <p>
+                            Kaçan hedef aracı takip et.
+                            Lastiklerini patlatarak onu durdur.
+                        </p>
+
+                        <button id="startButton" class="main-button">
+                            OYUNA BAŞLA
+                        </button>
+
+                        <div class="sound-setting">
+                            <label for="soundToggle">Ses efektleri</label>
+                            <input type="checkbox" id="soundToggle" checked>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Duraklatma ekranı -->
+                <div id="pauseScreen" class="screen">
+                    <div class="screen-content">
+                        <h2>OYUN DURAKLATILDI</h2>
+
+                        <button id="resumeButton" class="main-button">
+                            DEVAM ET
+                        </button>
+
+                        <button id="pauseRestartButton" class="secondary-button">
+                            YENİDEN BAŞLAT
+                        </button>
+
+                        <button id="menuButton" class="secondary-button">
+                            ANA MENÜ
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Oyun sonu ekranı -->
+                <div id="gameOverScreen" class="screen">
+                    <div class="screen-content">
+                        <h2>TAKİP SONA ERDİ</h2>
+
+                        <p>Son skorun:</p>
+                        <strong id="finalScore" class="final-score">0</strong>
+
+                        <button id="restartButton" class="main-button">
+                            TEKRAR OYNA
+                        </button>
+
+                        <button id="gameOverMenuButton" class="secondary-button">
+                            ANA MENÜ
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Kontroller -->
+            <div class="control-area">
+
+                <button id="leftButton" class="control-button">
+                    ◀
+                </button>
+
+                <button id="fireButton" class="fire-button">
+                    ATEŞ ET
+                </button>
+
+                <button id="rightButton" class="control-button">
+                    ▶
+                </button>
+
+            </div>
+
+            <p class="instructions">
+                Hareket: A / D veya fareyle sürükle
+                <br>
+                Ateş: SPACE veya ATEŞ ET butonu
+            </p>
+
+            <button id="pauseButton" class="pause-button">
+                ⏸ OYUNU DURAKLAT
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        HIGHWAY RACER 2D · TAKİP OPERASYONU
+    </footer>
+
+    <script src="game.js"></script>
+
+</body>
+</html>
